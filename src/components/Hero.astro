@@ -27,7 +27,7 @@ import FadeIn from './FadeIn.astro';
         align-items: center;
         justify-content: center;
         min-height: 100vh;
-        padding: 0 2rem;
+        padding: 0 1rem;
     }
 
     .container {
@@ -93,11 +93,25 @@ import FadeIn from './FadeIn.astro';
         }
         
         h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
         }
 
         p {
             margin: 0 auto 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        section {
+            min-height: auto;
+            padding-top: 120px;
+            padding-bottom: 4rem;
+        }
+        .visual {
+            margin-bottom: 2rem;
+        }
+        .visual .placeholder {
+            height: 250px;
         }
     }
 </style>

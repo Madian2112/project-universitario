@@ -6,8 +6,8 @@
 	--accent: #8e2de2;
 	--accent-gradient: linear-gradient(to right, #8e2de2, #4a00e0);
 
-	--bg-primary: #0D1117;
-	--bg-secondary: #161B22;
+	--bg-primary: #000000;
+	--bg-secondary: #111111;
 	--text-primary: #E6EDF3;
 	--text-secondary: #8B949E;
 	--border-color: rgba(230, 237, 243, 0.1);
@@ -50,4 +50,19 @@ a {
 code {
 	font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
 		Bitstream Vera Sans Mono, Courier New, monospace;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.8rem;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    section {
+        padding: 4rem 1rem;
+    }
 }
