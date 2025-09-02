@@ -1,0 +1,59 @@
+---
+---
+<header>
+    <div class="container">
+        <div class="logo">
+            <a href="/">Project <span class="text-gradient">Boost</span></a>
+        </div>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/#servicios">Servicios</a>
+            <a href="/#proyectos">Proyectos</a>
+            <a href="/#contacto">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<style>
+    header {
+        padding: 1.5rem 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(13, 17, 23, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        z-index: 100;
+    }
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .logo a {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    nav {
+        display: flex;
+        gap: 2.5rem;
+    }
+
+    nav a {
+        font-size: 1rem;
+        transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+        color: var(--accent);
+    }
+</style>

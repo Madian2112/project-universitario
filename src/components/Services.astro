@@ -1,0 +1,84 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import FadeIn from './FadeIn.astro';
+---
+
+<section id="servicios">
+    <div class="container">
+        <FadeIn>
+            <div class="title-wrapper">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos una gama completa de soluciones para tus proyectos universitarios.</p>
+            </div>
+        </FadeIn>
+        <div class="cards-container">
+            <FadeIn>
+                <ServiceCard 
+                    title="Desarrollo Web"
+                    description="Creamos sitios y aplicaciones web a medida, desde páginas estáticas hasta sistemas complejos con bases de datos."
+                />
+            </FadeIn>
+            <FadeIn>
+                <ServiceCard 
+                    title="Aplicaciones de Escritorio"
+                    description="Desarrollamos aplicaciones robustas y eficientes para Windows, macOS y Linux, adaptadas a tus necesidades."
+                />
+            </FadeIn>
+            <FadeIn>
+                <ServiceCard 
+                    title="Bases de Datos"
+                    description="Diseñamos y optimizamos bases de datos relacionales y no relacionales para garantizar la integridad y el rendimiento de tus datos."
+                />
+            </FadeIn>
+            <FadeIn>
+                <ServiceCard 
+                    title="Algoritmos y Tareas"
+                    description="Resolvemos problemas algorítmicos y realizamos tareas de programación específicas, con código limpio y documentado."
+                />
+            </FadeIn>
+            <FadeIn>
+                <ServiceCard 
+                    title="Sistemas de Información"
+                    description="Construimos sistemas de información completos para gestionar y procesar datos de manera efectiva en tu organización."
+                />
+            </FadeIn>
+            <FadeIn>
+                <ServiceCard 
+                    title="Documentación Técnica"
+                    description="Cada proyecto incluye una documentación clara y completa para que entiendas a fondo el trabajo realizado."
+                />
+            </FadeIn>
+        </div>
+    </div>
+</section>
+
+<style>
+    section {
+        padding: 6rem 2rem;
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .title-wrapper {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    h2 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+    }
+</style>
