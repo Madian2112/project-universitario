@@ -1,5 +1,5 @@
 ---
-import { Menu } from 'lucide-astro';
+import { Menu, X } from 'lucide-astro';
 ---
 <header>
     <div class="container">
@@ -16,13 +16,18 @@ import { Menu } from 'lucide-astro';
             <Menu size={32} />
         </button>
     </div>
-    <div class="mobile-nav" id="mobile-menu">
+</header>
+<div class="mobile-nav-overlay" id="mobile-menu-overlay">
+    <button class="close-btn" id="close-btn" aria-label="Cerrar menú">
+        <X size={40} />
+    </button>
+    <div class="mobile-nav">
         <a href="/" class="mobile-link">Inicio</a>
         <a href="/#servicios" class="mobile-link">Servicios</a>
         <a href="/#proyectos" class="mobile-link">Proyectos</a>
         <a href="/#contacto" class="mobile-link">Contacto</a>
     </div>
-</header>
+</div>
 
 <style>
     header {
@@ -74,22 +79,51 @@ import { Menu } from 'lucide-astro';
         color: var(--text-primary);
         cursor: pointer;
     }
-
-    .mobile-nav {
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 2rem;
-        padding: 2rem;
-        background-color: rgba(0, 0, 0, 0.95);
-        position: absolute;
-        top: 100%;
-        left: 0;
+    
+    .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        right: -100%;
         width: 100%;
+        height: 100%;
+        background-color: var(--bg-primary);
+        z-index: 200;
+        transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .mobile-nav-overlay.is-open {
+        right: 0;
     }
 
-    .mobile-nav.is-open {
+    .mobile-nav {
         display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    .mobile-link {
+        font-family: var(--font-serif);
+        font-size: 2rem;
+        color: var(--text-primary);
+        transition: color 0.3s ease;
+    }
+
+    .mobile-link:hover {
+        color: var(--accent);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
     }
 
     @media (max-width: 768px) {
@@ -105,16 +139,24 @@ import { Menu } from 'lucide-astro';
 
 <script>
     const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
+    const closeBtn = document.getElementById('close-btn');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
 
-    menuBtn?.addEventListener('click', () => {
-        mobileMenu?.classList.toggle('is-open');
-    });
+    const openMenu = () => {
+        mobileMenuOverlay?.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    const closeMenu = () => {
+        mobileMenuOverlay?.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
+
+    menuBtn?.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
 
     const mobileLinks = document.querySelectorAll('.mobile-link');
     mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu?.classList.remove('is-open');
-        });
+        link.addEventListener('click', closeMenu);
     });
 </script>

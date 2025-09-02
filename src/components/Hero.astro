@@ -72,9 +72,22 @@ import FadeIn from './FadeIn.astro';
     .visual .placeholder {
         height: 400px;
         width: 100%;
-        background: linear-gradient(135deg, var(--bg-secondary), #2c3e50);
+        background: linear-gradient(135deg, var(--bg-secondary), #1e2530);
         border-radius: 1rem;
         border: 1px solid var(--border-color);
+        animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-15px);
+        }
+        100% {
+            transform: translateY(0px);
+        }
     }
 
     @media (max-width: 992px) {
@@ -83,13 +96,8 @@ import FadeIn from './FadeIn.astro';
             text-align: center;
         }
 
-        .content {
-            order: 2;
-        }
-
         .visual {
-            order: 1;
-            margin-bottom: 3rem;
+            display: none;
         }
         
         h1 {
